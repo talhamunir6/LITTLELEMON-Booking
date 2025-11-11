@@ -1,24 +1,23 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import BookingPage from "./Bookingpage";
+import BookingPage2 from "./Bookingpage2";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <nav style={{ padding: "10px", backgroundColor: "#f5f5f5" }}>
+        <Link to="/" style={{ marginRight: "10px" }}>Home</Link>
+        <Link to="/booking" style={{ marginRight: "10px" }}>Book a Table</Link>
+        <Link to="/booking2">Book a Table 2</Link>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<h1>Welcome to Little Lemon</h1>} />
+        <Route path="/booking" element={<BookingPage />} />
+        <Route path="/booking2" element={<BookingPage2 />} />
+      </Routes>
+    </Router>
   );
 }
 

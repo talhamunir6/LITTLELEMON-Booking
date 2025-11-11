@@ -1,0 +1,87 @@
+import React, { useState } from "react";
+import Main from "./Main";
+
+function BookingForm({ availableTimes, dispatch }) {
+  const [date, setDate] = useState("");
+  const [time, setTime] = useState("");
+  const [guests, setGuests] = useState(1);
+  const [occasion, setOccasion] = useState("Birthday");
+
+  // When the date changes, tell Main to update available times
+  function handleDateChange(e) {
+    const selectedDate = e.target.value;
+    setDate(selectedDate);
+
+    // Dispatch an action to update times based on new date
+    dispatch({ type: "UPDATE_TIMES", date: selectedDate });
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert(`
+      Reservation Details:
+      Date: ${date}
+      Time: ${time}
+      Guests: ${guests}
+      Occasion: ${occasion}
+    `);
+  }
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      style={{ display: "grid", gap: "15px", maxWidth: "250px" }}
+    >
+      <label htmlFor="res-date">Choose date:</label>
+      <input
+        type="date"
+        id="res-date"
+        value={date}
+        onChange={handleDateChange}
+        required
+      />
+
+      <label htmlFor="res-time">Choose time:</label>
+      <select
+        id="res-time"
+        value={time}
+        onChange={(e) => setTime(e.target.value)}
+        required
+      >
+        <option value="">Select time</option>
+        {availableTimes.map((t, index) => (
+          <option key={index} value={t}>
+            {t}
+          </option>
+        ))}
+      </select>
+
+      <label htmlFor="guests">Number of guests:</label>
+      <input
+        type="number"
+        id="guests"
+        min="1"
+        max="10"
+        value={guests}
+        onChange={(e) => setGuests(e.target.value)}
+        required
+      />
+
+      <label htmlFor="occasion">Occasion:</label>
+      <select
+        id="occasion"
+        value={occasion}
+        onChange={(e) => setOccasion(e.target.value)}
+      >
+        <option>Birthday</option>
+        <option>Anniversary</option>
+      </select>
+
+      <button type="submit" style={{ backgroundColor: "#f4ce14", padding: "8px" }}>
+        Submit Reservation
+      </button>
+    </form>
+  );
+}
+
+export default BookingForm;
